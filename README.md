@@ -2,7 +2,7 @@
 
 反 AI slop 的前端设计 skill。做两类东西，通用前端设计（landing / portfolio / editorial / redesign / app）和 deck 模式（固定舞台的 HTML 演示文稿），分别对应 SKILL.md 的 Sections 1-14 与 15-16。
 
-AI 生成的页面一眼假，多半败在值层，颜色、字号、间距是模型现编的。这个包的解法很直接，带上 30 套真实品牌的设计系统素材，每套拆成 DESIGN.md / tokens.json / variables.css / theme.css 四个文件，生成时值层 1:1 兑现，再过四道机器 QA 门。像不像，不靠感觉，靠对照。
+AI 生成的页面一眼假，多半败在值层，颜色、字号、间距是模型现编的。这个包的解法很直接，带上 31 套真实品牌的设计系统素材，每套拆成 DESIGN.md / tokens.json / variables.css / theme.css 四个文件，生成时值层 1:1 兑现，再过四道机器 QA 门。像不像，不靠感觉，靠对照。
 
 ## 快速开始
 
@@ -30,7 +30,7 @@ git clone --depth 1 https://github.com/changemaner/design-taste-frontend.git ~/.
   - **素材模式（默认）**。拿 brief 匹配素材库，查 `showcase/selection-index.json` 筛选，到 `showcase/gallery/` 看预览，读中选那套的 `DESIGN.md`，然后生成。值层 1:1，四道 QA 门把关（见 SKILL.md 15.6）。
   - **自由发挥模式（回退）**。brief 在素材库之外时，先填 `freeplay-declaration.md` 声明自创风格，按声明生成，QA 门 2/3 照跑。
 - **全量截图**。不入库，要时本地重截。`python showcase/shot-all-slides.py [slug 或 deck 目录]` 经 file:// 直读，showcase 套落在 `showcase/<slug>/screenshots/`，包外 deck 落在 deck 旁 `screenshots/`（前置是 playwright + Chrome）。仓库内预览以 gallery 三图为准。
-- **图廊**。浏览器打开 `showcase/gallery/index.html`，30 套成品一起挑。图廊只取 `showcase/gallery/<slug>/slide-0/4/7.png` 三张做轻量预览。
+- **图廊**。浏览器打开 `showcase/gallery/index.html`，31 套风格一起挑。已有成品取 `showcase/gallery/<slug>/slide-0/4/7.png` 三张做轻量预览；只有设计素材、尚未生成成品的风格显示占位卡。
 
 
 ## v2 更新日志（渐进披露 + Landing QA）
@@ -68,9 +68,9 @@ python showcase/check-landing.py path/to/landing.html --skip em-dash,h-screen  #
 **验证状态**：41/42 项经 7 个测试文件验证（含 31 套 showcase deck 全量压力测试，0 崩溃 / 0 JSON 错误 / 0 函数异常）；2 个干净页面确认 0 误报。
 
 
-\（30 套素材 → 30 套成品）
+\（31 套素材 · 30 套已有成品 + PostHog 新模板）
 
-每套配 3 张预览截图（成品 deck 的 slide 0 / 4 / 7）和一段风格介绍，点图跳到该套成品 `showcase/<slug>/index.html`。想按色调、密度、用途筛选，开完整图廊 `showcase/gallery/index.html`。
+前 30 套各配 3 张预览截图（成品 deck 的 slide 0 / 4 / 7）和一段风格介绍，点图跳到该套成品 `showcase/<slug>/index.html`；PostHog 当前提供完整设计素材与图廊占位卡。想按色调、密度、用途筛选，开完整图廊 `showcase/gallery/index.html`。
 
 ### 1. Air
 纯黑画布上浮着白色幽灵按钮与大号几何无衬线，图像主导，安静得像暗夜里的玻璃雕塑。开发者工具与 AI 产品发布用它正合适，Linear、Vercel 的语感。
@@ -312,7 +312,11 @@ Alfa Slab One 重磅大字在喊，蜡笔涂鸦撒了一地，暖桃纸上的儿
   <a href="showcase/wispr-flow/index.html"><img src="showcase/gallery/wispr-flow/slide-7.png" width="32%" alt="Wispr Flow slide 7"></a>
 </p>
 
+### 31. PostHog
+草地桌面壁纸、双侧应用图标和居中的操作系统窗口，把开发者产品页变成一台可探索的电脑。RoundHog 圆软字体、橙色物理按键、紫色产品标签页与真实 UI 演示并置，适合开发者工具、AI agent 与数据产品。当前作为设计素材模板收录，预览见完整图廊。
+
 ---
+
 ## 结构
 
 ```
@@ -325,10 +329,10 @@ design-taste-frontend/
 ├── deploy-guide.md               # 部署规范（Vercel / 飞书妙搭，AI 代理执行手册）
 ├── reference/                    # 外置参考（触发式读取：deck mode / AI-tell catalog / pre-flight checklist / redesign protocol / dial definitions / motion skeletons / pattern vocabulary / design systems / canonical sources / liquid glass）
 ├── freeplay-declaration.md       # 自由发挥模式的自创风格声明模板
-├── refero-styles/                # 30 套真实品牌素材（每套 DESIGN.md / tokens.json / variables.css / theme.css）
-├── design-manifest.json          # 30 套选型 manifest（值层 + 审美标注，程序化生成可复跑）
-├── metadata/                     # style-map.json（slug↔目录映射）+ 30 套标注 json
-└── showcase/                     # 效果文件：30 套成品 deck + 图廊 + QA/生成/导出脚本 + 自托管字体
+├── refero-styles/                # 31 套真实品牌素材（每套 DESIGN.md / tokens.json / variables.css / theme.css）
+├── design-manifest.json          # 31 套选型 manifest（值层 + 审美标注，程序化生成可复跑）
+├── metadata/                     # style-map.json（slug↔目录映射）+ 31 套标注 json
+└── showcase/                     # 效果文件：30 套已有成品 deck + 图廊 + QA/生成/导出脚本 + 自托管字体
     ├── gallery/                  # 图廊（selection 预览页 + 每套 slide-0/4/7 预览截图）
     ├── fonts/                    # 自托管字体（fonts.css + woff2，不依赖 Google）
     ├── check-decks.py            # 行高 / 安全区自动校验（QA gate 2）
@@ -345,7 +349,7 @@ design-taste-frontend/
 
 ```bash
 cd design-taste-frontend
-python showcase/build-manifest.py --check   # manifest 30/30 完整
+python showcase/build-manifest.py --check   # manifest 31/31 完整
 python showcase/build-index.py              # 重建 selection-index + 图廊
 python showcase/check-decks.py steep        # 行高/安全区/胶囊校验（file:// 直读；需 playwright + Chrome）
 python showcase/check-structure.py          # 中段结构反趋同检查（六类表达族，静态分析）
@@ -373,4 +377,4 @@ deck 经 file:// 直读，不用起本地服务；deck 引用的 `../fonts/fonts
 ## License
 
 - **代码与文档**（SKILL.md、README、`showcase/` 脚本与生成的 deck HTML 等）：[MIT](LICENSE)。可用、可改、可商用，保留版权声明就行。
-- **品牌素材**（`refero-styles/` 30 套设计 token、`brand-style-reference.md` 官网风格报告）：**style reference only — not affiliated**。品牌名、商标与品牌资产归各自所有者，本包不主张任何权利，这部分**不随 MIT 授权分发**，商用如需复刻特定品牌视觉请自行向品牌方确认。详见 `refero-styles/README.md`。
+- **品牌素材**（`refero-styles/` 31 套设计 token、`brand-style-reference.md` 官网风格报告）：**style reference only — not affiliated**。品牌名、商标与品牌资产归各自所有者，本包不主张任何权利，这部分**不随 MIT 授权分发**，商用如需复刻特定品牌视觉请自行向品牌方确认。详见 `refero-styles/README.md`。

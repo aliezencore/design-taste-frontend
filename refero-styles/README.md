@@ -1,6 +1,6 @@
 # refero-styles — Materials & Attribution
 
-This directory contains 30 sets of design tokens (DESIGN.md / tokens.json / variables.css / theme.css), each extracted from a real brand's **public web pages** (collected via [Refero](https://refero.design)) and reorganized for design study and AI-assisted design work.
+This directory contains 31 sets of design tokens (DESIGN.md / tokens.json / variables.css / theme.css), each extracted from a real brand's **public web pages** and reorganized for design study and AI-assisted design work. The original 30 sets were collected via [Refero](https://refero.design); PostHog was extracted directly from its public homepage.
 
 ## Disclaimer — Style Reference, Not Affiliated
 

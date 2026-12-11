@@ -1895,6 +1895,106 @@
       },
       "tagline": "electric blueprint on drafting paper"
     },
+    "posthog": {
+      "slug": "posthog",
+      "name": "PostHog",
+      "value_layer": {
+        "palette": {
+          "paper": "#fdfdf8",
+          "desktop-mist": "#eeefe9",
+          "window-chrome": "#e5e7e0",
+          "ink": "#111111",
+          "muted": "#4d4f46",
+          "brand-yellow": "#ffa81c",
+          "brand-purple": "#a737d2",
+          "brand-cobalt": "#0457ff",
+          "heading-ink": "#111827",
+          "os-button": "#eb9d2a",
+          "os-button-border": "#b17816",
+          "border": "#bfc1b7",
+          "window-border": "#9ea096",
+          "tangerine": "#ff5c1c",
+          "success": "#35b14e",
+          "danger": "#f00008",
+          "data-mint": "#43dab3",
+          "white": "#ffffff"
+        },
+        "fonts": {
+          "roundhog": "RoundHog",
+          "source-code-pro": "Source Code Pro"
+        },
+        "radii": {
+          "sm": "4px",
+          "md": "6px",
+          "lg": "8px",
+          "dock": "16px"
+        },
+        "spacing": {
+          "4": "4px",
+          "8": "8px",
+          "12": "12px",
+          "16": "16px",
+          "24": "24px",
+          "32": "32px",
+          "48": "48px",
+          "64": "64px",
+          "80": "80px",
+          "96": "96px",
+          "unit": "4px"
+        },
+        "surfaces": {
+          "desktop": "#eeefe9",
+          "chrome": "#e5e7e0",
+          "paper": "#fdfdf8",
+          "selected-tab": "#a737d2",
+          "action": "#ffa81c"
+        },
+        "shadows": {
+          "window": "0 3px 0 #9ea096",
+          "window-float": "0 16px 16px -16px rgba(0, 0, 0, 0.35)",
+          "dialog": "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+          "button": "0 3px 0 #b17816",
+          "dock": "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)"
+        }
+      },
+      "style_read": {
+        "palette_voice": "A warm gray-green desktop (#eeefe9) and Window Chrome (#e5e7e0) frame Paper content (#fdfdf8) with Ink (#111111) typography and muted hairline borders; orange-yellow (#eb9d2a / #ffa81c) carries primary actions, electric purple (#a737d2) marks selected product tabs, and cobalt, mint, green, and red remain functional colors inside product artifacts rather than decorative page washes.",
+        "typographic_voice": "RoundHog is the single rounded interface voice across navigation, body, controls, and headlines: body stays 16px/400 with 1.5 line-height, major headings use 700–800 with tight -0.025em tracking, and desktop labels stay compact at 12–14px; Source Code Pro appears only in terminal and code artifacts, with no editorial serifs or additional display faces.",
+        "signature_moves": [
+          "Full-viewport desktop OS composition with textured wallpaper, a top taskbar, side application shortcuts, and one central reader window — the structural signature, not decorative chrome",
+          "Paper windows with 6px radii, muted hairline borders, and a hard 3px lower edge that make the interface feel tactile without heavy ambient shadows",
+          "Raised orange OS buttons with a darker 3px bottom edge and a downward active press for signup and installation actions",
+          "Electric-purple selected product tabs physically connected to the framed product demo below, paired with realistic analytics, agent, or inbox UI",
+          "RoundHog interface typography interrupted only by Source Code Pro install commands and self-aware, product-specific humorous copy"
+        ]
+      },
+      "selection": {
+        "mood": [
+          "technical",
+          "playful",
+          "retro",
+          "warm"
+        ],
+        "tone": [
+          "playful",
+          "quirky",
+          "confident"
+        ],
+        "formality": "low",
+        "density": "comfortable",
+        "scheme": "light",
+        "best_for": "Developer tools, product analytics, AI agents, data infrastructure, and technical SaaS landing pages that want to explain real product UI without corporate seriousness — especially products with several workflows that can be presented as desktop windows, setup dialogs, terminal commands, and application shortcuts.",
+        "avoid_for": "Formal enterprise or regulated-industry sites, luxury and editorial brands, data-dense internal dashboards, and minimal products that need a conventional marketing layout — the simulated desktop, utility chrome, tactile orange controls, and self-aware humor require a playful technical context and a simplified mobile fallback."
+      },
+      "source": {
+        "leading_body": 1.5,
+        "path": "refero-styles/PostHog/",
+        "radius": "4px small controls / 6px windows and cards / 8px raised buttons / 16px floating dock",
+        "shadow": "0 3px 0 #9ea096 windows; 0 3px 0 #b17816 buttons; restrained ambient shadows only for floating windows and dialogs",
+        "theme": "light"
+      },
+      "tagline": "A developer tool disguised as a playful desktop operating system."
+    },
     "raycast": {
       "slug": "raycast",
       "name": "Raycast",

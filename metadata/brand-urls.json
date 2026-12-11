@@ -122,5 +122,9 @@
   "ikea": {
     "name": "IKEA",
     "brand_url": "https://www.ikea.com"
+  },
+  "posthog": {
+    "name": "PostHog",
+    "brand_url": "https://posthog.com/"
   }
 }

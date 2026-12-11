@@ -3,7 +3,7 @@
 build-index.py — 生成选型索引与预览页（P1.3 + P1.4）
 ====================================================
 从 design-manifest.json 程序化生成：
-1. selection-index.json  —— 可筛选索引（P1.4）：30 套的选型字段（紧凑，初筛用）
+1. selection-index.json  —— 可筛选索引（P1.4）：全部风格的选型字段（紧凑，初筛用）
 2. gallery/index.html    —— 预览图廊页（P1.3 + P1.5 基础）：每套 1 卡 = 色板 swatch + tagline
                             + 选型标签 + signature moves 摘要；成品截图可回填
 
@@ -112,7 +112,7 @@ def main():
   .chip {{ font-size: 11px; padding: 2px 8px; background: #f0f0ef; border-radius: 10px; }}
   .sig {{ font-size: 12px; color: #555; line-height: 1.6; }}
 </style></head><body>
-<h1>设计风格图廊 <small>design-taste-frontend · 30 套素材 + 自定义区</small></h1>
+<h1>设计风格图廊 <small>design-taste-frontend · {len(styles)} 套素材 + 自定义区</small></h1>
 <div class="filters">
   <button data-f="all" class="active">全部</button>
   <button data-f="material">品牌素材</button>

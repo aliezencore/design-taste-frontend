@@ -1,0 +1,73 @@
+/* Style reference only — not affiliated with, endorsed by, or sponsored by the brand.
+   Extracted from public web pages for design study. See refero-styles/README.md. */
+@theme {
+  /* Colors */
+  --color-paper: #fdfdf8;
+  --color-desktop-mist: #eeefe9;
+  --color-window-chrome: #e5e7e0;
+  --color-ink: #111111;
+  --color-muted: #4d4f46;
+  --color-brand-yellow: #ffa81c;
+  --color-brand-purple: #a737d2;
+  --color-brand-cobalt: #0457ff;
+  --color-heading-ink: #111827;
+  --color-os-button: #eb9d2a;
+  --color-os-button-border: #b17816;
+  --color-border: #bfc1b7;
+  --color-window-border: #9ea096;
+  --color-tangerine: #ff5c1c;
+  --color-success: #35b14e;
+  --color-danger: #f00008;
+  --color-data-mint: #43dab3;
+  --color-white: #ffffff;
+
+  /* Typography */
+  --font-roundhog: 'RoundHog', 'Arial Rounded MT Bold', 'Nunito', ui-rounded, system-ui, sans-serif;
+  --font-source-code-pro: 'Source Code Pro', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --text-caption: 12px;
+  --leading-caption: 1.33;
+  --tracking-caption: normal;
+  --text-body-sm: 14px;
+  --leading-body-sm: 1.5;
+  --tracking-body-sm: normal;
+  --text-body: 16px;
+  --leading-body: 1.5;
+  --tracking-body: normal;
+  --text-subheading: 18px;
+  --leading-subheading: 1.5;
+  --tracking-subheading: normal;
+  --text-heading-sm: 24px;
+  --leading-heading-sm: 1.33;
+  --tracking-heading-sm: -0.025em;
+  --text-heading: 30px;
+  --leading-heading: 1.33;
+  --tracking-heading: -0.025em;
+  --text-display: 36px;
+  --leading-display: 1.11;
+  --tracking-display: -0.025em;
+
+  /* Spacing */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-80: 80px;
+  --spacing-96: 96px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-dock: 16px;
+
+  /* Shadows */
+  --shadow-window: 0 3px 0 #9ea096;
+  --shadow-window-float: 0 16px 16px -16px rgba(0, 0, 0, 0.35);
+  --shadow-dialog: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --shadow-button: 0 3px 0 #b17816;
+  --shadow-dock: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}

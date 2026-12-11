@@ -43,7 +43,7 @@ Do not default to: AI-purple gradients, centered hero over dark mesh, three equa
 
 **Deck briefs split into two style routes (ask once, 3-4 questions - 风格意象 / 语气词 / 明确禁忌 / 受众):**
 - **素材模式 (default)** - the brief's style can be matched by a style in the material library (refero-styles/). 选型管线（一条顺序，勿跳步）：`showcase/selection-index.json` 筛选（mood / tone / density / scheme 机器可读字段，`best_for` / `avoid_for` 给适用性判断）→ 收窄 2-4 套短名单 → `showcase/gallery/` 看预览截图（slide 0/4/7）→ 读短名单的 DESIGN.md 定稿 → 值层 1:1 生成（15.3）。Material is the source of truth；`design-manifest.json` 为字段明细源。
-  - manifest 字段语义与 30 套已知例外（缺 radius 分组 / `--leading-body` 回退等）见 `manifest-schema.md`；扩库标注（新增风格时）的词表白名单与字段规范见 `annotation-guide.md`（校准锚点：`metadata/motherduck.json`）。
+  - manifest 字段语义与已知例外（缺 radius 分组 / `--leading-body` 回退等）见 `manifest-schema.md`；扩库标注（新增风格时）的词表白名单与字段规范见 `annotation-guide.md`（校准锚点：`metadata/motherduck.json`）。
 - **自由发挥模式 (fallback)** - the brief needs a style OUTSIDE the library (hand-drawn wedding invite, cartoon kids product, a totally custom voice). Fill `freeplay-declaration.md` FIRST (the self-authored mini design-system: palette voice / typographic voice / signature moves / anti-convergence statement / CJK) → generate against that declaration → QA gate 2/3 run as normal, gate 1 (value-layer 1:1) downgrades to "declared-token self-consistency" (see 15.6). The declaration is both the generation discipline and the QA anchor.
 - **交付意图识别（部署分享）**：brief 或后续对话出现"部署 / 上线 / 发链接 / 公开分享 / 发布 / Vercel / 妙搭 / 飞书"等交付意图时——deck 生成并通过 15.6 QA 之后，**先完整读取 `deploy-guide.md`**（公开 URL 的执行规范：环境自备自检、Vercel / 妙搭两条出口完整流程、字体改造与失败处理），再按 15.9 交付。不要凭记忆操作平台 CLI；showcase 30 套是样品，默认部署对象是用户自己的 deck。
 - If a match is borderline, default to 素材模式 (real brand systems are the anti-slop ammunition).

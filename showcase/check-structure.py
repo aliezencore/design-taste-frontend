@@ -318,6 +318,8 @@ def main() -> None:
         if (slug_dir / "index.html").exists():
             targets.append((slug_dir, a, a))
             continue
+        if not args.slugs:
+            continue
         p = Path(a)
         if (p / "index.html").exists():
             deck = p.resolve()

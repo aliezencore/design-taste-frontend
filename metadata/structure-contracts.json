@@ -294,6 +294,12 @@
       "signals": ["blueprint-grid", "blue-card", "sketch"],
       "min_distinct_signals": 2
     },
+    "posthog": {
+      "family": "product",
+      "allowed": ["product", "playful", "data"],
+      "signals": ["desktop-*", "window-*", "app-dock", "product-tabs", "terminal-*"],
+      "min_distinct_signals": 2
+    },
     "raycast": {
       "family": "product",
       "allowed": ["product", "data", "industrial"],

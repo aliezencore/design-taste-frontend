@@ -72,13 +72,14 @@ def main():
             raise SystemExit("[usage] --style 后面要跟素材 slug")
         style_flag = argv[i + 1]
         if style_flag not in manifest:
-            raise SystemExit(f"[!!] 未知 --style：{style_flag}（须为 30 套素材 slug 之一）")
+            raise SystemExit(f"[!!] 未知 --style：{style_flag}（须为素材库中的 slug）")
         argv = argv[:i] + argv[i + 2:]  # flag 与其值一并剔除，勿当 deck 参数
 
     issues = []
     if not argv:
-        # 全部 showcase 套（保持原行为）
-        for slug in manifest:
+        # 全部已生成的 showcase 套；只有设计素材、尚未生成 deck 的风格不纳入检查。
+        deck_slugs = [slug for slug in manifest if (SHOWCASE / slug / "index.html").exists()]
+        for slug in deck_slugs:
             outside = outside_colors(SHOWCASE / slug / "index.html", slug)
             if outside:
                 issues.append((slug, outside))
@@ -86,7 +87,7 @@ def main():
             for slug, colors in issues:
                 print(f"[!!] {slug}: 用色越界 {colors}")
             raise SystemExit(f"gate1 失败：{len(issues)} 套越界")
-        print(f"[ok] gate1：{len(manifest)}/{len(manifest)} 套 deck 用色 ⊆ 素材 palette（含声明例外）")
+        print(f"[ok] gate1：{len(deck_slugs)}/{len(deck_slugs)} 套 deck 用色 ⊆ 素材 palette（含声明例外）")
         return
 
     for a in argv:
@@ -100,7 +101,7 @@ def main():
                     f"[!!] {deck.name}: 值层校验必须对着素材 palette。传 --style <slug>，"
                     f'或 deck <head> 加 <meta name="design-source" content="<slug>">（15.3 契约）')
             if slug not in manifest:
-                raise SystemExit(f"[!!] 未知素材 slug：{slug}（须为 30 套之一）")
+                raise SystemExit(f"[!!] 未知素材 slug：{slug}（须为素材库中的 slug）")
         outside = outside_colors(deck / "index.html", slug)
         if outside:
             issues.append((deck.name, outside))

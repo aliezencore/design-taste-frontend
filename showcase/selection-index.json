@@ -523,6 +523,30 @@
       "design_md": "refero-styles/Patch",
       "preview_available": true
     },
+    "posthog": {
+      "slug": "posthog",
+      "name": "PostHog",
+      "tagline": "A developer tool disguised as a playful desktop operating system.",
+      "mood": [
+        "technical",
+        "playful",
+        "retro",
+        "warm"
+      ],
+      "tone": [
+        "playful",
+        "quirky",
+        "confident"
+      ],
+      "formality": "low",
+      "density": "comfortable",
+      "scheme": "light",
+      "best_for": "Developer tools, product analytics, AI agents, data infrastructure, and technical SaaS landing pages that want to explain real product UI without corporate seriousness — especially products with several workflows that can be presented as desktop windows, setup dialogs, terminal commands, and application shortcuts.",
+      "avoid_for": "Formal enterprise or regulated-industry sites, luxury and editorial brands, data-dense internal dashboards, and minimal products that need a conventional marketing layout — the simulated desktop, utility chrome, tactile orange controls, and self-aware humor require a playful technical context and a simplified mobile fallback.",
+      "type": "material",
+      "design_md": "refero-styles/PostHog",
+      "preview_available": true
+    },
     "raycast": {
       "slug": "raycast",
       "name": "Raycast",

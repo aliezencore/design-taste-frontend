@@ -1,6 +1,6 @@
 # design-manifest.json Schema（P1.2 定稿）
 
-> 唯一事实源：`design-manifest.json`（由 `scripts/build-manifest.py` 生成，30 套全量）。
+> 唯一事实源：`design-manifest.json`（由 `showcase/build-manifest.py` 生成，全量风格）。
 > 本 schema 同时服务"选型（selection）"与"生成前 Style Read（style_read）"，与 skill 15/16 章语言对齐。
 >
 > 数据来源分工（关键）：
@@ -74,7 +74,7 @@
 | `leading_note` | （可选）值层回退/分歧说明 |
 | `radius` / `shadow` | DESIGN.md 的圆角/阴影规范（供生成兜底） |
 
-## 已知例外（30 套内）
+## 已知例外（既有素材）
 
 - **缺 radius 分组**：Lamanna / Syllabus
 - **无 `--leading-body` token**：General Intelligence Company / Good Glyphs / Lamanna / Hyer Aviation / Seline Analytics / Ventriloc（回退值 + leading_note 注明，见各套 metadata/source）

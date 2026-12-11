@@ -4,7 +4,7 @@
 > 这些"审美判断"字段（mood/tone/formality/density/best_for/avoid_for/palette_voice/typographic_voice/signature_moves）
 > 无法程序化提取，必须由人/子代理读 DESIGN.md 后标注。色板/字体/radii/spacing 由 build-manifest.py 程序化提取，不在这里标。
 >
-> 本指引保证多批次标注**词表一致**（反漂移），是全库 30 套标注质量的地基。
+> 本指引保证多批次标注**词表一致**（反漂移），是全库标注质量的地基。
 
 ---
 

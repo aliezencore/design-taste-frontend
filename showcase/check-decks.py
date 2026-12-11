@@ -299,7 +299,7 @@ async def check_freeplay(deck: Path):
     # §⑦ 反趋同差异化声明强制：必须已填（占位符 ______ 视为未填 → 重设计）
     diff_placeholder = "**______**" in decl or "______" in decl
     if diff_placeholder:
-        print(f"[!!] {label}: 声明 §⑦ 反趋同差异化声明未填（仍是占位符 ______，声明来源 {decl_src}）→ 需写明与库内 30 套的差异点，写不出则重设计")
+        print(f"[!!] {label}: 声明 §⑦ 反趋同差异化声明未填（仍是占位符 ______，声明来源 {decl_src}）→ 需写明与库内全部素材的差异点，写不出则重设计")
         return 1
 
     async with async_playwright() as p:
@@ -410,7 +410,7 @@ async def check_external(deck: Path, style_flag):
     slug = style_flag or deck_style_marker(deck)
     if slug:
         if slug not in STYLE_DIR:
-            raise SystemExit(f"[!!] 未知素材 slug：{slug}（--style 或 meta design-source 须为 30 套之一）")
+            raise SystemExit(f"[!!] 未知素材 slug：{slug}（--style 或 meta design-source 须为素材库中的 slug）")
         target, src = source_leading_body(slug), f"素材 variables.css（{slug}）"
     else:
         own = deck_own_leading_body(deck)
@@ -434,7 +434,7 @@ async def main():
             raise SystemExit("[usage] --style 后面要跟素材 slug")
         style_flag = argv[i + 1]
         if style_flag not in STYLE_DIR:
-            raise SystemExit(f"[!!] 未知 --style：{style_flag}（须为 30 套素材 slug 之一）")
+            raise SystemExit(f"[!!] 未知 --style：{style_flag}（须为素材库中的 slug）")
         argv = argv[:i] + argv[i + 2:]  # flag 与其值一并剔除，勿当 deck 参数
     freeplay = "--freeplay" in argv
     args = [a for a in argv if not a.startswith("--")]
@@ -447,10 +447,11 @@ async def main():
             total += await check_freeplay(resolve_deck(a))
         sys.exit(1 if total else 0)
     if not args:
-        # 全部 showcase 套（保持原行为：基准=素材 variables.css）
+        # 全部已生成的 showcase 套；只有设计素材、尚未生成 deck 的风格不纳入检查。
         total = 0
         for slug in STYLE_DIR:
-            total += await check_deck(SHOWCASE / slug, slug, source_leading_body(slug), "素材 variables.css")
+            if (SHOWCASE / slug / "index.html").exists():
+                total += await check_deck(SHOWCASE / slug, slug, source_leading_body(slug), "素材 variables.css")
     else:
         total = 0
         for a in args:

@@ -2,15 +2,15 @@
 
 *Style reference only — not affiliated with, endorsed by, or sponsored by any brand named below. 报告基于各品牌公开官网的观察整理，仅供设计学习参考；品牌名与商标归各自所有者，本报告不随仓库 MIT 授权分发。*
 
-> 日期：2026-08-20
-> 目的：学习 30 套素材背后的**真实品牌官网**如何表现各自的风格（非照搬，而是学习表现手法），
+> 日期：2026-08-20；PostHog 增补：2026-12-11
+> 目的：学习 31 套素材背后的**真实品牌官网**如何表现各自的风格（非照搬，而是学习表现手法），
 > 对照已生成 deck 判断是否抓住精髓，沉淀为后续生成 deck 的风格参照资产。
-> 数据源：30 套官网首页截图（`qa_shots/brand-sites/<slug>.png`，包外素材不入库，可按 `metadata/brand-urls.json` 自行截图）+ 每套 deck 截图（`showcase/gallery/<slug>/slide-{0,4,7}.png`）+ DESIGN.md。
-> 官网链接映射：`metadata/brand-urls.json`（30/30 齐全）。
+> 数据源：原有 30 套官网首页截图（`qa_shots/brand-sites/<slug>.png`，包外素材不入库，可按 `metadata/brand-urls.json` 自行截图）+ 每套已有 deck 截图（`showcase/gallery/<slug>/slide-{0,4,7}.png`）+ DESIGN.md；PostHog 直接来自 2026-12-11 的公开首页与渲染样式。
+> 官网链接映射：`metadata/brand-urls.json`（31/31 齐全）。
 
 ---
 
-## 风格聚类（30 套 → 7 簇）
+## 风格聚类（31 套 → 7 簇）
 
 | 簇 | 风格类型 | 成员 | 代表官网 |
 |---|---|---|---|
@@ -20,6 +20,7 @@
 | D. 工业粗体 | industrial, bold | caldera / henry / good-glyphs / gic / discover / patch / composer / hyer-aviation | caldera.xyz |
 | E. 卡通/活力 | playful, chromatic | flying-papers / lamanna / lpalo / superr / frankys | flyingpapers.com |
 | F. 北欧极简 | minimal, friendly | ikea / motherduck | ikea.com |
+| G. 桌面操作系统 | technical, playful, retro | posthog | posthog.com |
 
 ---
 
@@ -53,9 +54,15 @@
 - 真实家居场景大图 + 低饱和自然配色 + 品牌亮黄点缀（ikea）
 - 圆润无衬线、层级清晰
 
+### G. 桌面操作系统族共同手法
+- 用全屏草地/地毯壁纸、顶部任务栏、双侧应用图标和中央阅读窗口建立完整的桌面隐喻（posthog）
+- 以暖灰绿窗口 chrome、纸白内容面和紧凑 4–8px 圆角构造可操作的软件感
+- 橙黄色承担主要动作，紫色只标记当前产品上下文；真实产品 UI、终端命令和自嘲式文案共同降低技术产品的距离感
+- 移动端必须简化桌面装饰，不能为了保留隐喻牺牲阅读和触控
+
 ---
 
-## deck vs 官网：逐套判定
+## deck vs 官网：逐套判定（原有 30 套）
 
 ### 完全贴合（4）
 - **raycast**：纯深色+高对比+超大标题，完全符合
@@ -89,6 +96,6 @@
 
 ## 附录：验证链路
 
-- 官网截图：30 套（统一为 1280×800 PNG，来源为各品牌官网首屏）
-- 截图工具：playwright + 系统 Chrome（headless 1280×800）
-- 分析：vision-reader 子代理逐张读图 + 对照 DESIGN.md/tokens
+- 官网截图：原有 30 套（统一为 1280×800 PNG，来源为各品牌官网首屏）；PostHog 为 2026-12-11 新增首页观察与 computed styles 提取，未伪造 deck 对照结论
+- 截图工具：playwright + 系统 Chrome（headless 1280×800）；PostHog 使用浏览器渲染检查
+- 分析：原有 30 套由 vision-reader 子代理逐张读图 + 对照 DESIGN.md/tokens；PostHog 对照公开首页截图、页面结构与 CSS 自定义属性
